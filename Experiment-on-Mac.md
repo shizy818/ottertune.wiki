@@ -60,3 +60,20 @@ postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
 # test connection
 psql -U postgres -h 0.0.0.0
 ```
+
+2. Server Side
+```
+# migrate the Django models into the database
+cd /ottertune/server/website/
+python3 manage.py makemigrations website
+python3 manage.py migrate
+
+# start website server
+bash django.sh
+
+# start celery
+bash celery.sh
+
+# start celery beat
+bash beat.sh
+```
