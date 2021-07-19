@@ -15,11 +15,13 @@ git clone https://github.com/shizy818/ottertune.git
 cd ottertune/server/website/script/installation
 vagrant up
 ```
+https://github.com/shizy818/ottertune/blob/master/doc/s1.png
 
 4. Connect to the vagrant box
 ```
 vagrant ssh
 ```
+https://github.com/shizy818/ottertune/blob/master/doc/s2.png
 
 # Development (Test Website)
 
@@ -28,6 +30,7 @@ vagrant ssh
 cd /ottertune/server/website
 fab create_test_website
 ```
+https://github.com/shizy818/ottertune/blob/master/doc/s3.png
 
 2. Start the development server
 ```
@@ -38,4 +41,5 @@ Now open up a browser on your host machine and navigate to http://localhost:8000
 * username: user
 * password: abcd123
 
-
+https://github.com/shizy818/ottertune/blob/master/doc/s4.png
+https://github.com/shizy818/ottertune/blob/master/doc/s5.png
