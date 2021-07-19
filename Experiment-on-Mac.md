@@ -154,3 +154,15 @@ postgres=# grant all privileges on database tpcc to postgres;
 # load oltpbench
 fab load_oltpbench
 ```
+
+## Build controller
+```
+cd /ottertune/client/controller
+gradle build
+```
+
+## Run loop
+```
+cd /ottertune/client/driver
+fab run_loops:max_iter=10
+```
