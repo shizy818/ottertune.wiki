@@ -56,4 +56,7 @@ sudo -u postgres psql
 
 # change password
 postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
+
+# test connection
+psql -U postgres -h 0.0.0.0
 ```
