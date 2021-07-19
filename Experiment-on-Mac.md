@@ -48,8 +48,11 @@ Now open up a browser on your host machine and navigate to http://localhost:8000
 
 1. Install & Config PostgreSql
 ```
-# postgresql 10
-sudo apt-get install postgresql
+# Add PostgreSQL Apt Repository
+wget -q https://www.postgresql.org/media/keys/ACCC4CF8.asc -O - | sudo apt-key add - 
+
+# install postgresql 9.6
+sudo apt-get install postgresql-9.6
 
 # client tool psql
 sudo -u postgres psql
@@ -63,8 +66,9 @@ psql -U postgres -h 0.0.0.0
 
 2. Server Side
 ```
-# migrate the Django models into the database
 cd /ottertune/server/website/
+
+# migrate the Django models into the database
 python3 manage.py makemigrations website
 python3 manage.py migrate
 
@@ -76,4 +80,9 @@ bash celery.sh
 
 # start celery beat
 bash beat.sh
+```
+
+3. Client Side
+```
+
 ```
