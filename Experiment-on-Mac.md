@@ -46,25 +46,8 @@ Now open up a browser on your host machine and navigate to http://localhost:8000
 
 # Development (Postgresql)
 
-1. Install & Config PostgreSql
-```
-# Add PostgreSQL Apt Repository
-wget -q https://www.postgresql.org/media/keys/ACCC4CF8.asc -O - | sudo apt-key add - 
+## Server Side
 
-# install postgresql 9.6
-sudo apt-get install postgresql-9.6
-
-# client tool psql
-sudo -u postgres psql
-
-# change password
-postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
-
-# test connection
-psql -U postgres -h 0.0.0.0
-```
-
-2. Server Side
 ```
 cd /ottertune/server/website/
 
@@ -82,7 +65,89 @@ bash celery.sh
 bash beat.sh
 ```
 
-3. Client Side
+## Create Project/Session
+
+Open http://0.0.0.0:8000, create a new tuning project and session
+![s6](https://github.com/shizy818/ottertune/blob/master/doc/s6.png)
+
+## Install & Config PostgreSql
+
+```
+# Add PostgreSQL Apt Repository
+wget -q https://www.postgresql.org/media/keys/ACCC4CF8.asc -O - | sudo apt-key add - 
+
+# install postgresql 9.6
+sudo apt-get install postgresql-9.6
+
+# client tool psql
+sudo -u postgres psql
+
+# change password; '\q' to quit
+postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
+
+# test connection
+psql -U postgres -h 0.0.0.0
 ```
 
+## Client Side
+
+change file `/ottertune/client/driver/driver_config.py`
+```
+# change DB_USER/DB_PASSWORD/UPLOAD_CODE
+DB_USER = 'postgres'
+DB_PASSWORD = 'abcd123'
+UPLOAD_CODE = 'X3AAP3ODP2I32ZBM3YPB'
+```
+
+create controller config
+```
+cd /ottertune/client/driver
+fab create_controller_config
+```
+
+generated result `/ottertune/client/controller/config/postgres_config.json`
+```json
+{
+  "database_type": "postgres",
+  "database_url": "jdbc:postgresql://0.0.0.0:5432/tpcc",
+  "username": "postgres",
+  "password": "abcd123",
+  "upload_code": "DEPRECATED",
+  "upload_url": "DEPRECATED",
+  "workload_name": "tpcc"
+}
+```
+
+## OltpBench Repo
+```
+cd ~
+git clone https://github.com/oltpbenchmark/oltpbench.git
+cd oltpbench
+ant bootstrap
+ant resolve
+ant build
+```
+
+change config file `~/oltpbench/config/tpcc_config_postgres.xml`
+```xml
+    <!-- Connection details -->
+    <dbtype>postgres</dbtype>
+    <driver>org.postgresql.Driver</driver>
+    <DBUrl>jdbc:postgresql://localhost:5432/tpcc</DBUrl>
+    <username>postgres</username>
+    <password>abcd123</password>
+    <isolation>TRANSACTION_READ_COMMITTED</isolation>
+```
+
+## Target DBMS
+```
+# create tcpp database
+cd /ottertune/client/driver
+fab create_database
+
+psql -U postgres -h 0.0.0.0
+postgres=# grant all privileges on database tpcc to postgres;
+
+# load oltpbench
+fab load_oltpbench
 ```
