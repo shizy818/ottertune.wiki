@@ -44,4 +44,16 @@ Now open up a browser on your host machine and navigate to http://localhost:8000
 ![s4](https://github.com/shizy818/ottertune/blob/master/doc/s4.png)
 ![s5](https://github.com/shizy818/ottertune/blob/master/doc/s5.png)
 
-# Development (Postgrep)
+# Development (Postgresql)
+
+1. Install & Config PostgreSql
+```
+# postgresql 10
+sudo apt-get install postgresql
+
+# client tool psql
+sudo -u postgres psql
+
+# change password
+postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
+```
