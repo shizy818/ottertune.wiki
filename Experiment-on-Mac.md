@@ -122,9 +122,12 @@ generated result `/ottertune/client/controller/config/postgres_config.json`
 ```
 cd ~
 git clone https://github.com/oltpbenchmark/oltpbench.git
+
 cd oltpbench
 ant bootstrap
+# download dependencies
 ant resolve
+# compile the project
 ant build
 ```
 
