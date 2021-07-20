@@ -82,8 +82,10 @@ sudo apt-get install postgresql-9.6
 # client tool psql
 sudo -u postgres psql
 
-# change password; '\q' to quit
+# change password
 postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
+# '\q' to quit
+postgres=# \q
 
 # test connection
 psql -U postgres -h 0.0.0.0
