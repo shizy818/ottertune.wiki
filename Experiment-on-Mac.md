@@ -82,6 +82,9 @@ wget -q https://www.postgresql.org/media/keys/ACCC4CF8.asc -O - | sudo apt-key a
 # install postgresql 9.6
 sudo apt-get install postgresql-9.6
 
+# modify config file /etc/postgresql/9.6/main/postgresql.conf
+listen_addresses = '*'
+
 # client tool psql
 sudo -u postgres psql
 
