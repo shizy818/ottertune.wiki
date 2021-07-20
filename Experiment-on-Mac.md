@@ -84,6 +84,9 @@ sudo apt-get install postgresql-9.6
 
 # modify config file /etc/postgresql/9.6/main/postgresql.conf
 listen_addresses = '*'
+max_connections = 10
+shared_buffers = 1MB
+
 
 # client tool psql
 sudo -u postgres psql
