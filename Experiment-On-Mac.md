@@ -156,8 +156,7 @@ change config file `~/oltpbench/config/tpcc_config_postgres.xml`
     <isolation>TRANSACTION_READ_COMMITTED</isolation>
 ```
 
-### tcpp database
-
+load oltpbench into target DBMS(postgresql)
 ```
 # create tcpp database
 cd /ottertune/client/driver
