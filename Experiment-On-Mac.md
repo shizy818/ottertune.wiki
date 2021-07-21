@@ -126,8 +126,16 @@ Modify config file `sudo vi /etc/postgresql/9.6/main/postgresql.conf`
 listen_addresses = '*'
 ```
 
-Test connection using password
+Add 1 line at the end of file `/etc/postgresql/9.6/main/pg_hba.conf`
+```python
+host all all 0.0.0.0/0 trust
 ```
+
+Restart & test
+```
+# restart postgresql
+sudo /etc/init.d/postgresql restart
+
 # test connection
 psql -U postgres -h 0.0.0.0
 ```
@@ -164,6 +172,7 @@ fab create_database
 
 psql -U postgres -h 0.0.0.0
 postgres=# grant all privileges on database tpcc to postgres;
+postgres=# \q
 
 # load oltpbench
 fab load_oltpbench
