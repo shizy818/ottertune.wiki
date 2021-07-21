@@ -20,7 +20,7 @@ vagrant up
 ```
 ![s1](https://github.com/shizy818/ottertune/blob/master/doc/s1.png)
 
-> If any error, login with `vagrant ssh` and check log file `/vagrant/vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
+> If any error, check log file `vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
 
 4. Connect to the vagrant box
 ```
