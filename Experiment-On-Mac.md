@@ -41,7 +41,7 @@ fab create_test_website
 
 Modify file `/ottertune/server/websitewebsite/settings/credentials.py`
 
-```shell
+```python
 ALLOWED_HOSTS = ['0.0.0.0', '9.30.211.248']
 ```
 
@@ -86,6 +86,14 @@ sudo systemctl restart rabbitmq-server
 
 Open http://0.0.0.0:8000, create a new tuning project and session
 ![s6](https://github.com/shizy818/ottertune/blob/master/doc/s6.png)
+
+Remember upload code in the session page and paste into file `/ottertune/client/driver/driver_config.py`
+![s7](https://github.com/shizy818/ottertune/blob/master/doc/s7.png)
+
+```python
+# Code for uploading new results to the website
+UPLOAD_CODE = 'IWZEDW1RZPAA0GXFC9D7'
+```
 
 ## Install & Config PostgreSql
 
