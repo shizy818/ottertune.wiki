@@ -98,17 +98,17 @@ UPLOAD_CODE = 'X3AAP3ODP2I32ZBM3YPB'
 ## Install & Config PostgreSql
 
 ```
-# Add PostgreSQL Apt Repository
-wget -q https://www.postgresql.org/media/keys/ACCC4CF8.asc -O - | sudo apt-key add - 
+# Create the file repository configuration:
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+
+# Import the repository signing key:
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+
+# Update the package lists:
+sudo apt-get update
 
 # install postgresql 9.6
-sudo apt-get install postgresql-9.6
-
-# modify config file /etc/postgresql/9.6/main/postgresql.conf
-listen_addresses = '*'
-max_connections = 10
-shared_buffers = 1MB
-
+sudo apt-get install -y postgresql-9.6
 
 # client tool psql
 sudo -u postgres psql
@@ -120,6 +120,11 @@ postgres=# \q
 
 # test connection
 psql -U postgres -h 0.0.0.0
+```
+
+Modify config file /etc/postgresql/9.6/main/postgresql.conf
+```python
+listen_addresses = '*'
 ```
 
 ## Client Side
