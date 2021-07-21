@@ -82,7 +82,9 @@ bash beat.sh
 sudo systemctl restart rabbitmq-server
 ```
 
-## Create Project/Session
+## Client Side
+
+### Create Project/Session
 
 Open http://0.0.0.0:8000, create a new tuning project and session
 ![s6](https://github.com/shizy818/ottertune/blob/master/doc/s6.png)
@@ -95,7 +97,7 @@ Remember upload code in the session page and paste into file `/ottertune/client/
 UPLOAD_CODE = 'X3AAP3ODP2I32ZBM3YPB'
 ```
 
-## Install & Config PostgreSql
+### Install & Config PostgreSql
 
 ```
 # Create the file repository configuration:
@@ -119,7 +121,7 @@ postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
 postgres=# \q
 ```
 
-Modify config file /etc/postgresql/9.6/main/postgresql.conf
+Modify config file `sudo vi /etc/postgresql/9.6/main/postgresql.conf`
 ```python
 listen_addresses = '*'
 ```
@@ -130,36 +132,7 @@ Test connection using password
 psql -U postgres -h 0.0.0.0
 ```
 
-## Client Side
-
-change file `/ottertune/client/driver/driver_config.py`
-```
-# change DB_USER/DB_PASSWORD/UPLOAD_CODE
-DB_USER = 'postgres'
-DB_PASSWORD = 'abcd123'
-UPLOAD_CODE = 'X3AAP3ODP2I32ZBM3YPB'
-```
-
-create controller config
-```
-cd /ottertune/client/driver
-fab create_controller_config
-```
-
-generated result `/ottertune/client/controller/config/postgres_config.json`
-```json
-{
-  "database_type": "postgres",
-  "database_url": "jdbc:postgresql://0.0.0.0:5432/tpcc",
-  "username": "postgres",
-  "password": "abcd123",
-  "upload_code": "DEPRECATED",
-  "upload_url": "DEPRECATED",
-  "workload_name": "tpcc"
-}
-```
-
-## OltpBench Repo
+### build OltpBench
 ```
 cd ~
 git clone https://github.com/oltpbenchmark/oltpbench.git
@@ -183,7 +156,8 @@ change config file `~/oltpbench/config/tpcc_config_postgres.xml`
     <isolation>TRANSACTION_READ_COMMITTED</isolation>
 ```
 
-## Target DBMS
+### tcpp database
+
 ```
 # create tcpp database
 cd /ottertune/client/driver
@@ -197,6 +171,27 @@ fab load_oltpbench
 ```
 
 ## Build controller
+
+Create controller config
+```
+cd /ottertune/client/driver
+fab create_controller_config
+```
+
+Generated result `/ottertune/client/controller/config/postgres_config.json`
+```json
+{
+  "database_type": "postgres",
+  "database_url": "jdbc:postgresql://0.0.0.0:5432/tpcc",
+  "username": "postgres",
+  "password": "abcd123",
+  "upload_code": "DEPRECATED",
+  "upload_url": "DEPRECATED",
+  "workload_name": "tpcc"
+}
+```
+
+Start build
 ```
 cd /ottertune/client/controller
 gradle build
