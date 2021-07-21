@@ -26,7 +26,7 @@ vagrant ssh
 ```
 ![s2](https://github.com/shizy818/ottertune/blob/master/doc/s2.png)
 
-> If any error, login with `vagrant ssh` and check log file `/vagrant/vm_build.log`
+> If any error, login with `vagrant ssh` and check log file `/vagrant/vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
 
 # Development (Test Website)
 
