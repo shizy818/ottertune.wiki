@@ -37,11 +37,17 @@ fab create_test_website
 ```
 ![s3](https://github.com/shizy818/ottertune/blob/master/doc/s3.png)
 
-2. Start the development server
-```
-# edit ALLOWED_HOSTS in /ottertune/server/websitewebsite/settings/credentials.py
-ALLOWED_HOSTS = ['0.0.0.0', '9.30.211.248']
+2. Edit ALLOWED_HOSTS (Optional)
 
+Modify file `/ottertune/server/websitewebsite/settings/credentials.py`
+
+```shell
+ALLOWED_HOSTS = ['0.0.0.0', '9.30.211.248']
+```
+
+3. Start the development server
+
+```
 fab start_debug_server
 ```
 Now open up a browser on your host machine and navigate to http://localhost:8000. You should see OtterTune's login page being served from the VM that was setup by Vagrant. Sign in as the test user using the following credentials:
