@@ -30,6 +30,8 @@ vagrant ssh
 
 # Development (Test Website)
 
+Run `vagrant ssh` to login VM.
+
 1. Reload database with fake data 
 ```
 cd /ottertune/server/website
