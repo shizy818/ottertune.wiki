@@ -109,22 +109,25 @@ sudo apt-get update
 
 # install postgresql 9.6
 sudo apt-get install -y postgresql-9.6
+```
 
+Change postgresql password
+```shell
 # client tool psql
 sudo -u postgres psql
-
-# change password
 postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
-# '\q' to quit
 postgres=# \q
-
-# test connection
-psql -U postgres -h 0.0.0.0
 ```
 
 Modify config file /etc/postgresql/9.6/main/postgresql.conf
 ```python
 listen_addresses = '*'
+```
+
+Test connection using password
+```
+# test connection
+psql -U postgres -h 0.0.0.0
 ```
 
 ## Client Side
