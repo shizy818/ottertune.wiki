@@ -20,17 +20,15 @@ vagrant up
 ```
 ![s1](https://github.com/shizy818/ottertune/blob/master/doc/s1.png)
 
+> If any error, login with `vagrant ssh` and check log file `/vagrant/vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
+
 4. Connect to the vagrant box
 ```
 vagrant ssh
 ```
 ![s2](https://github.com/shizy818/ottertune/blob/master/doc/s2.png)
 
-> If any error, login with `vagrant ssh` and check log file `/vagrant/vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
-
 # Development (Test Website)
-
-Run `vagrant ssh` to login VM.
 
 1. Reload database with fake data 
 ```
