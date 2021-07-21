@@ -92,7 +92,7 @@ Remember upload code in the session page and paste into file `/ottertune/client/
 
 ```python
 # Code for uploading new results to the website
-UPLOAD_CODE = 'IWZEDW1RZPAA0GXFC9D7'
+UPLOAD_CODE = 'X3AAP3ODP2I32ZBM3YPB'
 ```
 
 ## Install & Config PostgreSql
