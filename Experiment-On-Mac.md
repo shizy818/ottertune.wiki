@@ -1,3 +1,6 @@
+# Prerequisit
+Install [virtualBox](https://www.virtualbox.org/wiki/Downloads) or VMWare
+
 # Setup with Vagrant
 
 1. Install Vagrant
