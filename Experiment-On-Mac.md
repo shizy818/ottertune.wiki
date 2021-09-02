@@ -39,7 +39,7 @@ fab create_test_website
 
 2. Edit ALLOWED_HOSTS (Optional)
 
-Modify file `/ottertune/server/websitewebsite/settings/credentials.py`
+Modify file `/ottertune/server/website/website/settings/credentials.py`
 
 ```python
 ALLOWED_HOSTS = ['0.0.0.0', '9.30.211.248']
