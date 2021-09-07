@@ -94,10 +94,10 @@ sudo systemctl restart rabbitmq-server
 ## Create Project/Session
 
 Open http://0.0.0.0:8000, create a new tuning project and session
-![s6](https://github.com/shizy818/ottertune/blob/master/doc/s8.png)
+![s8](https://github.com/shizy818/ottertune/tree/db2/doc/s8.png)
 
 Remember upload code in the session page and paste into file `/ottertune/client/driver/driver_config.py`
-![s7](https://github.com/shizy818/ottertune/blob/master/doc/s9.png)
+![s9](https://github.com/shizy818/ottertune/tree/db2/doc/s9.png)
 
 ```python
 # Code for uploading new results to the website
@@ -168,6 +168,11 @@ ant resolve
 ant build
 ```
 
+copy tpcc_config_db2.xml
+```
+cp ~/oltpbench/config/tpcc_config_postgres.xml ~/oltpbench/config/tpcc_config_db2.xml
+```
+
 change config file `~/oltpbench/config/tpcc_config_db2.xml`
 ```xml
     <!-- Connection details -->
@@ -214,7 +219,7 @@ Start build
 ```
 # install sdkman & gradle
 curl -s "https://get.sdkman.io" | bash
-source "/root/.sdkman/bin/sdkman-init.sh"
+source "/home/vagrant/.sdkman/bin/sdkman-init.sh"
 sdk install gradle 6.4.1
 
 cd /ottertune/client/controller
