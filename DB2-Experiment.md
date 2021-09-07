@@ -158,6 +158,9 @@ Add db2 JDBC driver dependency in `~/oltpbench/ivy.xml`
 ```xml
 <dependency org="com.ibm.db2.jcc" name="db2jcc" rev="db2jcc4"/>
 ```
+
+Build oltpbench
+```
 cd ~/oltpbench
 ant bootstrap
 # download dependencies
@@ -166,8 +169,8 @@ ant resolve
 ant build
 ```
 
-copy sample_db2tpcc_config.xml
-```
+copy `sample_db2tpcc_config.xml`
+```shell
 cp ~/oltpbench/config/sample_db2tpcc_config.xml ~/oltpbench/config/tpcc_config_db2.xml
 ```
 
