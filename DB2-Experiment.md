@@ -13,14 +13,7 @@ brew install vagrant
 git clone -b db2 https://github.com/shizy818/ottertune.git
 ```
 
-3. Copy db2 driver files
-```
-mkdir ottertune/client/controller/lib/
-cp db2jcc.jar ottertune/client/controller/lib/db2jcc.jar
-cp db2jcc_license_cisuz.jar ottertune/client/controller/lib/db2jcc_license_cisuz.jar
-```
-
-4. Initialize the vagrant box
+3. Initialize the vagrant box
 ```
 cd ottertune/server/website/script/installation
 vagrant up
@@ -29,7 +22,7 @@ vagrant up
 
 > If any error, check log file `vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
 
-5. Connect to the vagrant box
+4. Connect to the vagrant box
 ```
 vagrant ssh
 ```
@@ -116,9 +109,9 @@ Start container
 sudo docker run -itd --name mydb2 --privileged=true -p 50000:50000 -e LICENSE=accept -e DB2INST1_PASSWORD=test123 -e DBNAME=testdb -v /home/vagrant/database:/database ibmcom/db2
 ```
 
-Test jdbc connection
+Test jdbc connection (https://mvnrepository.com/artifact/com.ibm.db2.jcc/db2jcc/db2jcc4)
 ```shell
-java -classpath /ottertune/client/controller/lib/db2jcc.jar:/ottertune/client/controller/lib/db2jcc_license_cisuz.jar com.ibm.db2.jcc.DB2Jcc -user db2inst1 -password test123 -url "jdbc:db2://localhost:50000/testdb"
+java -classpath db2jcc-db2jcc4.jar com.ibm.db2.jcc.DB2Jcc -user db2inst1 -password test123 -url "jdbc:db2://localhost:50000/testdb"
 ```
 
 However, JDBC connection might fail. [stackoverflow 68790321](https://stackoverflow.com/questions/54631872/error-opening-socket-to-server-while-connecting-to-database/68790321#68790321)
@@ -159,8 +152,13 @@ DB OS Name = Linux
 ```
 cd ~
 git clone https://github.com/oltpbenchmark/oltpbench.git
+```
 
-cd oltpbench
+Add db2 JDBC driver dependency in `~/oltpbench/ivy.xml`
+```xml
+<dependency org="com.ibm.db2.jcc" name="db2jcc" rev="db2jcc4"/>
+```
+cd ~/oltpbench
 ant bootstrap
 # download dependencies
 ant resolve
@@ -168,20 +166,20 @@ ant resolve
 ant build
 ```
 
-copy tpcc_config_db2.xml
+copy sample_db2tpcc_config.xml
 ```
-cp ~/oltpbench/config/tpcc_config_postgres.xml ~/oltpbench/config/tpcc_config_db2.xml
+cp ~/oltpbench/config/sample_db2tpcc_config.xml ~/oltpbench/config/tpcc_config_db2.xml
 ```
 
 change config file `~/oltpbench/config/tpcc_config_db2.xml`
 ```xml
     <!-- Connection details -->
     <dbtype>db2</dbtype>
-    <driver>com.ibm.db2.jcc.DB2Jcc</driver>
+    <driver>com.ibm.db2.jcc.DB2Driver</driver>
     <DBUrl>jdbc:db2://localhost:50000/tpcc</DBUrl>
     <username>db2inst1</username>
-    <password>abcd123</password>
-    <isolation>TRANSACTION_READ_COMMITTED</isolation>
+    <password>test123</password>
+    <isolation>TRANSACTION_SERIALIZABLE</isolation>
 ```
 
 load oltpbench into target DBMS(postgresql)
