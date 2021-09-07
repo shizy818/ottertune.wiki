@@ -201,6 +201,11 @@ Generated result `/ottertune/client/controller/config/postgres_config.json`
 
 Start build
 ```
+# install sdkman & gradle
+curl -s "https://get.sdkman.io" | bash
+source "/root/.sdkman/bin/sdkman-init.sh"
+sdk install gradle 6.4.1
+
 cd /ottertune/client/controller
 gradle build
 ```
