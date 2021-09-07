@@ -60,7 +60,7 @@ Now open up a browser on your host machine and navigate to http://localhost:8000
 
 # Development (Postgresql)
 
-## Server Side
+1. Server Side
 
 ```
 cd /ottertune/server/website/
@@ -82,62 +82,70 @@ bash beat.sh
 sudo systemctl restart rabbitmq-server
 ```
 
-## Client Side
+2. Client Side
 
-### Create Project/Session
+## Create Project/Session
 
 Open http://0.0.0.0:8000, create a new tuning project and session
-![s6](https://github.com/shizy818/ottertune/blob/master/doc/s6.png)
+![s6](https://github.com/shizy818/ottertune/blob/master/doc/s8.png)
 
 Remember upload code in the session page and paste into file `/ottertune/client/driver/driver_config.py`
-![s7](https://github.com/shizy818/ottertune/blob/master/doc/s7.png)
+![s7](https://github.com/shizy818/ottertune/blob/master/doc/s9.png)
 
 ```python
 # Code for uploading new results to the website
-UPLOAD_CODE = 'X3AAP3ODP2I32ZBM3YPB'
+UPLOAD_CODE = 'QI0D8Q5MMBIAZB5F1BDW'
 ```
 
-### Install & Config PostgreSql
+## Start DB2 community edition container
 
-```
-# Create the file repository configuration:
-sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
-
-# Import the repository signing key:
-wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-
-# Update the package lists:
-sudo apt-get update
-
-# install postgresql 9.6
-sudo apt-get install -y postgresql-9.6
-```
-
-Change postgresql password
+Install docker.io
 ```shell
-# client tool psql
-sudo -u postgres psql
-postgres=# ALTER USER postgres WITH PASSWORD 'abcd123';
-postgres=# \q
+sudo apt install docker.io
 ```
 
-Modify config file `sudo vi /etc/postgresql/9.6/main/postgresql.conf`
-```python
-listen_addresses = '*'
+Start container
+```shell
+sudo docker run -itd --name mydb2 --privileged=true -p 50000:50000 -e LICENSE=accept -e DB2INST1_PASSWORD=test123 -e DBNAME=testdb -v /home/vagrant/database:/database ibmcom/db2
 ```
 
-Add 1 line at the end of file `/etc/postgresql/9.6/main/pg_hba.conf`
-```python
-host all all 0.0.0.0/0 trust
+Test jdbc connection
+```shell
+java -classpath /ottertune/client/controller/lib/db2jcc.jar:/ottertune/client/controller/lib/db2jcc_license_cisuz.jar com.ibm.db2.jcc.DB2Jcc -user db2inst1 -password test123 -url "jdbc:db2://localhost:50000/testdb"
 ```
 
-Restart & test
+However, JDBC connection might fail. [stackoverflow 68790321](https://stackoverflow.com/questions/54631872/error-opening-socket-to-server-while-connecting-to-database/68790321#68790321)
+```shell
+[jcc][10512][13714]Failed to create connection.
+  SQLCODE: -4499
+  SQLSTATE: 08001
+  Message: [jcc][t4][2030][11211][4.12.55] A communication error occurred during operations on the connection's underlying socket, socket input stream,
+or socket output stream.  Error location: Reply.fill() - insufficient data (-1).  Message: Insufficient data. ERRORCODE=-4499, SQLSTATE=08001
 ```
-# restart postgresql
-sudo /etc/init.d/postgresql restart
 
-# test connection
-psql -U postgres -h 0.0.0.0
+Get into container with `sudo docker exec -it mydb2 bash`. Remove ipv6 lines and keep only following in /etc/hosts file.
+```shell
+127.0.0.1       localhost
+172.17.0.2      def55f9a8b0f
+```
+
+Restart container
+```
+sudo docker kill mydb2
+sudo docker rm mydb2
+
+sudo docker run -itd --name mydb2 --privileged=true -p 0.0.0.0:50000:50000 -e LICENSE=accept -e DB2INST1_PASSWORD=test123 -e DBNAME=testdb -v /home/vagrant/database:/database ibmcom/db2
+```
+
+Wait one minute or two to ensure jdbc connection succeed
+```
+[jcc][10516][13709]Test Connection Successful.
+
+DB product version = SQL11056
+DB product name = DB2/LINUXX8664
+DB URL = jdbc:db2://localhost:50000/testdb
+DB Drivername = IBM Data Server Driver for JDBC and SQLJ
+DB OS Name = Linux
 ```
 
 ### build OltpBench
