@@ -111,7 +111,7 @@ sudo docker run -itd --name mydb2 --privileged=true -p 50000:50000 -e LICENSE=ac
 
 Test jdbc connection (https://mvnrepository.com/artifact/com.ibm.db2.jcc/db2jcc/db2jcc4)
 ```shell
-java -classpath db2jcc-db2jcc4.jar com.ibm.db2.jcc.DB2Jcc -user db2inst1 -password test123 -url "jdbc:db2://localhost:50000/testdb"
+java -classpath /<path>/db2jcc-db2jcc4.jar com.ibm.db2.jcc.DB2Jcc -user db2inst1 -password test123 -url "jdbc:db2://localhost:50000/testdb"
 ```
 
 However, JDBC connection might fail. [stackoverflow 68790321](https://stackoverflow.com/questions/54631872/error-opening-socket-to-server-while-connecting-to-database/68790321#68790321)
