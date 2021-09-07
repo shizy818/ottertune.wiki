@@ -211,7 +211,7 @@ Generated result `/ottertune/client/controller/config/db2_config.json`
   "database_type": "db2",
   "database_url": "jdbc:db2://0.0.0.0:50000/tpcc",
   "username": "db2inst1",
-  "password": "abcd123",
+  "password": "test123",
   "upload_code": "DEPRECATED",
   "upload_url": "DEPRECATED",
   "workload_name": "tpcc"
