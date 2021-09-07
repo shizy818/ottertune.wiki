@@ -94,10 +94,10 @@ sudo systemctl restart rabbitmq-server
 ## Create Project/Session
 
 Open http://0.0.0.0:8000, create a new tuning project and session
-![s8](https://github.com/shizy818/ottertune/tree/db2/doc/s8.png)
+![s8](https://github.com/shizy818/ottertune/blob/db2/doc/s8.png)
 
 Remember upload code in the session page and paste into file `/ottertune/client/driver/driver_config.py`
-![s9](https://github.com/shizy818/ottertune/tree/db2/doc/s9.png)
+![s9](https://github.com/shizy818/ottertune/blob/db2/doc/s9.png)
 
 ```python
 # Code for uploading new results to the website
