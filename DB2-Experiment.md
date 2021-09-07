@@ -13,7 +13,14 @@ brew install vagrant
 git clone -b db2 https://github.com/shizy818/ottertune.git
 ```
 
-3. Initialize the vagrant box
+3. Copy db2 driver files
+```
+mkdir ottertune/client/controller/lib/
+cp db2jcc.jar ottertune/client/controller/lib/db2jcc.jar
+cp db2jcc_license_cisuz.jar ottertune/client/controller/lib/db2jcc_license_cisuz.jar
+```
+
+4. Initialize the vagrant box
 ```
 cd ottertune/server/website/script/installation
 vagrant up
@@ -22,7 +29,7 @@ vagrant up
 
 > If any error, check log file `vm_build.log`. Fix `boostrap.sh` script and rerun with `vagrant provision`.
 
-4. Connect to the vagrant box
+5. Connect to the vagrant box
 ```
 vagrant ssh
 ```
@@ -161,13 +168,13 @@ ant resolve
 ant build
 ```
 
-change config file `~/oltpbench/config/tpcc_config_postgres.xml`
+change config file `~/oltpbench/config/tpcc_config_db2.xml`
 ```xml
     <!-- Connection details -->
-    <dbtype>postgres</dbtype>
-    <driver>org.postgresql.Driver</driver>
-    <DBUrl>jdbc:postgresql://localhost:5432/tpcc</DBUrl>
-    <username>postgres</username>
+    <dbtype>db2</dbtype>
+    <driver>com.ibm.db2.jcc.DB2Jcc</driver>
+    <DBUrl>jdbc:db2://localhost:50000/tpcc</DBUrl>
+    <username>db2inst1</username>
     <password>abcd123</password>
     <isolation>TRANSACTION_READ_COMMITTED</isolation>
 ```
@@ -177,10 +184,6 @@ load oltpbench into target DBMS(postgresql)
 # create tcpp database
 cd /ottertune/client/driver
 fab create_database
-
-psql -U postgres -h 0.0.0.0
-postgres=# grant all privileges on database tpcc to postgres;
-postgres=# \q
 
 # load oltpbench
 fab load_oltpbench
@@ -194,12 +197,12 @@ cd /ottertune/client/driver
 fab create_controller_config
 ```
 
-Generated result `/ottertune/client/controller/config/postgres_config.json`
+Generated result `/ottertune/client/controller/config/db2_config.json`
 ```json
 {
-  "database_type": "postgres",
-  "database_url": "jdbc:postgresql://0.0.0.0:5432/tpcc",
-  "username": "postgres",
+  "database_type": "db2",
+  "database_url": "jdbc:db2://0.0.0.0:50000/tpcc",
+  "username": "db2inst1",
   "password": "abcd123",
   "upload_code": "DEPRECATED",
   "upload_url": "DEPRECATED",
