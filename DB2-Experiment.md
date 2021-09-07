@@ -176,13 +176,15 @@ cp ~/oltpbench/config/sample_db2tpcc_config.xml ~/oltpbench/config/tpcc_config_d
 
 change config file `~/oltpbench/config/tpcc_config_db2.xml`
 ```xml
-    <!-- Connection details -->
-    <dbtype>db2</dbtype>
-    <driver>com.ibm.db2.jcc.DB2Driver</driver>
-    <DBUrl>jdbc:db2://localhost:50000/tpcc</DBUrl>
-    <username>db2inst1</username>
-    <password>test123</password>
-    <isolation>TRANSACTION_SERIALIZABLE</isolation>
+   <!-- Connection details -->
+   <dbtype>db2</dbtype>
+   <driver>com.ibm.db2.jcc.DB2Driver</driver>
+   <DBUrl>jdbc:db2://localhost:50000/tpcc</DBUrl>
+   <username>db2inst1</username>
+   <password>test123</password>
+   <isolation>TRANSACTION_SERIALIZABLE</isolation>
+   <scalefactor>2</scalefactor>
+   <terminals>2</terminals>
 ```
 
 load oltpbench into target DBMS(postgresql)
